@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "out": false,
+    "**/.eslintcache": true
+  },
+  "search.exclude": {
+    "out": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

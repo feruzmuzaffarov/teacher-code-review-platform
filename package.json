@@ -1,0 +1,79 @@
+{
+  "name": "teacher-code-review-platform",
+  "displayName": "Teacher Code Review Platform",
+  "description": "Ustozlar uchun kod tekshirish platformasi",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "activationEvents": [
+    "onCommand:teacher-review.openPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "teacher-review.openPanel",
+        "title": "Tekshirish Panelini Ochish"
+      },
+      {
+        "command": "teacher-review.submitReview",
+        "title": "Tekshiruvni Yuborish"
+      },
+      {
+        "command": "teacher-review.addComment",
+        "title": "Izoh Qo'shish"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "teacher-review.addComment",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "teacher-review-explorer",
+          "title": "Tekshirish",
+          "icon": "$(check-all)"
+        }
+      ]
+    },
+    "views": {
+      "teacher-review-explorer": [
+        {
+          "id": "studentList",
+          "name": "O'quvchilar Ro'yxati"
+        },
+        {
+          "id": "reviewComments",
+          "name": "Tekshiruvlar"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/node": "^16.0.0",
+    "@typescript-eslint/eslint-plugin": "^4.26.0",
+    "@typescript-eslint/parser": "^4.26.0",
+    "eslint": "^7.27.0",
+    "typescript": "^4.3.2"
+  },
+  "dependencies": {}
+}
